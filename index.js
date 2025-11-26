@@ -15,13 +15,15 @@ app.use(express.json());   // express json is used to access json body from clie
 
 app.use(methodUrlPrint);   // Middleware to print method and URL 
 
-app.use("/getreq", gt); 
+app.use("/getreq", gt);
 app.use("/postreq", pst);
 app.use("/delreq", dlt);
 app.use("/putreq", pt);
 
 
-// Simple get request check 
+
+
+// Simple get request check  
 
 
 app.get('/', (req, res) => {
@@ -29,6 +31,14 @@ app.get('/', (req, res) => {
         message: "Server is working fine"
     })
 })
+
+
+app.use((req, res, next) => {
+    res.status(404).json({
+        message: "Page not found"
+    })
+})
+
 
 app.listen(port, () => {
     console.log("Server is started");  // checking server is started or not 
